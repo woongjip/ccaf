@@ -83,6 +83,11 @@ const isActive = (href: string) => path === href || (href !== '/' && path.starts
       </div>
     </div>
   </header>
+  {lang !== 'en' && site.ticker?.text && (
+    <a class="ticker" href={site.ticker.url || '#'} aria-label={site.ticker.text}>
+      <span class="ticker-track" aria-hidden="true">{Array.from({ length: 8 }, () => <span>{site.ticker.text}</span>)}</span>
+    </a>
+  )}
 
   <main id="main"><slot /></main>
 

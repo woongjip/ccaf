@@ -212,3 +212,16 @@ details.faq .a p { margin: 0 0 .8em; }
 .footer-social a { text-decoration: none; } .footer-social a:hover { color: var(--accent); }
 .footer-bottom { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 48px; padding-top: 20px; border-top: 1px solid color-mix(in srgb, var(--paper) 22%, transparent); font-size: 13px; opacity: .65; }
 @media (max-width: 800px) { .footer-grid { grid-template-columns: 1fr; } }
+
+/* 공연 카드 → 상세 페이지 */
+.perf-imgwrap { display: block; }
+.perf h3 a { text-decoration: none; }
+.perf h3 a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* 상단 공지 띠 */
+.ticker { display: block; background: var(--ink); color: var(--paper); text-decoration: none; overflow: hidden; white-space: nowrap; font-weight: 700; font-size: 15px; border-bottom: 1px solid var(--line); }
+.ticker-track { display: inline-flex; gap: 64px; padding: 9px 0; animation: ticker 32s linear infinite; }
+.ticker-track span::before { content: '●'; color: var(--accent); margin-right: 12px; font-size: 10px; vertical-align: 2px; }
+.ticker:hover .ticker-track { animation-play-state: paused; }
+@keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .ticker-track { animation: none; padding-left: var(--gutter); } }

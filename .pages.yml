@@ -43,6 +43,12 @@ content:
           - { name: dates, label: 예정 기간, type: string }
           - { name: message, label: 안내 문구, type: string }
       - { name: ticketUrl, label: 기본 예매 링크 (bookon), type: string }
+      - name: ticker
+        label: 상단 공지 띠 (비워두면 숨김)
+        type: object
+        fields:
+          - { name: text, label: 문구, type: string }
+          - { name: url, label: 링크, type: string }
       - name: contact
         label: 사무국 연락처
         type: object
@@ -114,7 +120,10 @@ content:
       - { name: venue, label: 공연장, type: string }
       - { name: sessions, label: 공연 일시 (예 2027-08-10T19:30), type: string, list: true }
       - { name: image, label: 대표 이미지, type: image }
-      - { name: ticketUrl, label: bookon 공연 페이지 링크, type: string }
+      - { name: ticketUrl, label: bookon 공연 페이지 링크 (작품별 주소), type: string }
+      - { name: runtime, label: 러닝타임 (선택), type: string }
+      - { name: age, label: 관람 연령 (선택), type: string }
+      - { name: gallery, label: 공연 사진 (상세 페이지), type: image, list: true }
       - { name: order, label: 정렬 순서, type: number }
       - { name: body, label: 작품 소개 (선택), type: rich-text }
 

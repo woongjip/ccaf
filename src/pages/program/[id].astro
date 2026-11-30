@@ -1,0 +1,74 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+import { site, GENRES, fmtSession } from '../../lib/util';
+import venues from '../../data/venues.json';
+
+export async function getStaticPaths() {
+  const perfs = await getCollection('performances');
+  return perfs.map((p) => ({ params: { id: p.id }, props: { p, perfs } }));
+}
+const { p, perfs } = Astro.props;
+const d = p.data;
+const { Content } = await render(p);
+const hasBody = Boolean(p.body && p.body.trim());
+const venue = venues.find((v) => v.name === d.venue);
+const tix = d.ticketUrl ?? site.ticketUrl;
+const isPast = d.sessions.every((s) => s.slice(0, 10) < new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10));
+const same = perfs.filter((x) => x.data.year === d.year && x.id !== p.id && x.data.ticketUrl && x.data.ticketUrl === d.ticketUrl);
+const g = GENRES[d.genre];
+---
+<Base title={`${d.title} · ${d.artist}`} description={`${d.year} 춘천공연예술제 ${g.ko} ${d.artist} <${d.title}>`} image={d.image}>
+  <section class="pd-hero">
+    <div class="wrap pd-grid">
+      <div class="pd-info">
+        <p class="eyebrow"><a href="/program">{d.year} 프로그램</a> · {g.ko}</p>
+        <h1>{d.title}</h1>
+        <p class="pd-artist">{d.artist}</p>
+        <dl class="pd-facts">
+          <div><dt>일시</dt><dd class="num">{d.sessions.map((s) => <span>{fmtSession(s)}</span>)}</dd></div>
+          <div><dt>장소</dt><dd><a href="/contact">{d.venue}</a>{venue?.address && <small>{venue.address}</small>}</dd></div>
+          {d.runtime && <div><dt>러닝타임</dt><dd>{d.runtime}</dd></div>}
+          {d.age && <div><dt>관람 연령</dt><dd>{d.age}</dd></div>}
+        </dl>
+        <div class="btns">
+          <a class="btn accent" href={tix} target="_blank" rel="noopener">{isPast ? 'bookon에서 보기' : 'bookon에서 예매하기'}</a>
+          {!isPast && <a class="btn ghost" href={`/program/${p.id}.ics`} download>+ 캘린더</a>}
+        </div>
+        <p class="pd-note">가격, 좌석, 취소·환불 규정은 bookon 예매 페이지에서 확인하실 수 있습니다.{same.length > 0 && <> 같은 회차에 {same.map((x, i) => <>{i > 0 && ', '}<a href={`/program/${x.id}`}>{x.data.artist}</a></>)} 공연이 함께 열립니다.</>}</p>
+      </div>
+      <figure class="pd-img">{d.image && <img src={d.image} alt={`${d.artist} <${d.title}>`} />}</figure>
+    </div>
+  </section>
+  {(hasBody || d.gallery.length > 0) && (
+    <section class="section">
+      <div class="wrap pd-body">
+        {hasBody && <div class="prose"><h2>작품 소개</h2><Content /></div>}
+        {d.gallery.length > 0 && <div class="pd-gallery">{d.gallery.map((src) => <img src={src} alt="" loading="lazy" />)}</div>}
+      </div>
+    </section>
+  )}
+  <section class="section pd-more">
+    <div class="wrap"><a class="more" href="/program">{d.year} 프로그램 전체 보기</a> <a class="more" href="/schedule">날짜별 일정</a></div>
+  </section>
+</Base>
+<style>
+  .pd-hero { border-bottom: 1px solid var(--line); padding: clamp(32px, 5vw, 72px) 0; }
+  .pd-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 72px); align-items: start; }
+  .pd-info h1 { font-size: clamp(40px, 6vw, 80px); line-height: 1; letter-spacing: -0.04em; margin: 8px 0 10px; }
+  .pd-info .eyebrow a { text-decoration: none; }
+  .pd-artist { font-size: clamp(20px, 2.2vw, 26px); font-weight: 700; margin: 0 0 28px; }
+  .pd-facts { margin: 0 0 28px; border-top: 2px solid var(--ink); }
+  .pd-facts div { display: grid; grid-template-columns: 96px 1fr; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--hair); }
+  .pd-facts dt { font-weight: 800; color: var(--muted); }
+  .pd-facts dd { margin: 0; font-weight: 600; display: flex; flex-direction: column; gap: 2px; }
+  .pd-facts small { color: var(--muted); font-weight: 500; font-size: 14px; }
+  .pd-note { color: var(--muted); font-size: 15px; margin-top: 18px; }
+  .pd-img { margin: 0; background: var(--soft); border: 1px solid var(--line); }
+  .pd-img img { width: 100%; height: auto; display: block; }
+  .pd-body { display: grid; gap: 40px; }
+  .pd-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 6px; }
+  .pd-gallery img { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+  .pd-more .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  @media (max-width: 800px) { .pd-grid { grid-template-columns: 1fr; } .pd-img { order: -1; } }
+</style>

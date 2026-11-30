@@ -117,6 +117,7 @@ const off = mode === 'offseason';
           <a href={`/history/${f.id}`} class="poster">
             <div class="poster-img">{f.data.poster && <img src={f.data.poster} alt={f.data.title} loading="lazy" />}</div>
             <span class="num">{f.data.year}</span>
+            {f.id !== String(f.data.year) && <small class="poster-sub">{f.data.title.replace(/^\d{4}\s*/, '')}</small>}
           </a>
         ))}
       </div>
@@ -178,5 +179,6 @@ const off = mode === 'offseason';
   .poster img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
   .poster:hover img { transform: scale(1.05); }
   .poster span { display: block; font-weight: 800; margin-top: 8px; font-size: 20px; }
+  .poster-sub { display: block; font-size: 13px; font-weight: 600; color: var(--muted); line-height: 1.3; }
   @media (max-width: 900px) { .poster-strip { grid-template-columns: repeat(3, 1fr); } }
 </style>

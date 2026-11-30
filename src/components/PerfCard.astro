@@ -5,10 +5,10 @@ const d = p.data;
 const g = GENRES[d.genre];
 ---
 <article class="perf" data-genre={d.genre}>
-  <div class="perf-imgwrap">{d.image && <img class="perf-img" src={d.image} alt="" loading="lazy" />}</div>
+  <a class="perf-imgwrap" href={`/program/${p.id}`} tabindex="-1" aria-hidden="true">{d.image && <img class="perf-img" src={d.image} alt="" loading="lazy" />}</a>
   <div class="perf-body">
     <span class="chip">{lang === 'en' ? g.en : g.ko}</span>
-    <h3>{d.title}</h3>
+    <h3><a href={`/program/${p.id}`}>{d.title}</a></h3>
     <p class="artist">{d.artist}</p>
     <p class="meta"><span class="num">{d.sessions.map(fmtSession).join(' / ')}</span><br />{d.venue}</p>
     <div class="perf-actions">

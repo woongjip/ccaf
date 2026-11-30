@@ -36,6 +36,7 @@ const performances = defineCollection({
     ticketUrl: z.string().optional(),
     runtime: z.string().optional(),
     age: z.string().optional(),
+    gallery: z.array(z.string()).default([]),
     order: z.number().default(100),
   }),
 });

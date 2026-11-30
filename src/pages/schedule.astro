@@ -10,6 +10,9 @@ const rows = perfs.flatMap((p) => p.data.sessions.map((s) => ({ s, p })));
 rows.sort((a, b) => a.s.localeCompare(b.s) || a.p.data.order - b.p.data.order);
 const days = new Map<string, typeof rows>();
 for (const r of rows) { const d = r.s.split('T')[0]; if (!days.has(d)) days.set(d, []); days.get(d)!.push(r); }
+const VENUE_COLORS = ['var(--c-coral)', 'var(--c-blue)', 'var(--c-deep)', '#8fb3cf'];
+const venueOrder = [...new Set(perfs.map((p) => p.data.venue))];
+const vcolor = (v: string) => VENUE_COLORS[venueOrder.indexOf(v) % VENUE_COLORS.length];
 const dayList = [...days].map(([d, list]) => {
   const slots = new Map<string, typeof rows>();
   for (const r of list) { const k = r.s + '|' + r.p.data.venue; if (!slots.has(k)) slots.set(k, []); slots.get(k)!.push(r); }
@@ -18,18 +21,24 @@ const dayList = [...days].map(([d, list]) => {
 ---
 <Base title={`${year} 공연 일정`}>
   <PageHead eyebrow={`Schedule ${year}`} title={`${year} 공연 일정`} lead={site.current.dates} />
+  <nav class="daytabs" aria-label="날짜 바로가기">
+    <div class="wrap">
+      {dayList.map(({ p }) => <a href={`#d-${p.date}`}><b class="display">{p.m}.{p.day}</b> {p.wd}</a>)}
+      <span class="legend">{venueOrder.map((v) => <span><i style={`background:${vcolor(v)}`}></i>{v}</span>)}</span>
+    </div>
+  </nav>
   <section class="section">
     <div class="wrap">
       {dayList.map(({ p, slots }) => {
         return (
-          <div class="day">
+          <div class="day" id={`d-${p.date}`}>
             <h2 class="day-h"><span class="display">{p.m}.{p.day}</span> {p.wd}</h2>
             <div class="slots">
               {slots.map((items) => (
-                <div class="slot">
+                <div class="slot" style={`--vc:${vcolor(items[0].p.data.venue)}`}>
                   <p class="slot-time display">{items[0].s.split('T')[1]}</p>
                   <p class="slot-venue"><span class="chip">{GENRES[items[0].p.data.genre].ko}</span> {items[0].p.data.venue}</p>
-                  <ul>{items.map((r) => <li><b>{r.p.data.artist}</b> &lt;{r.p.data.title}&gt;</li>)}</ul>
+                  <ul>{items.map((r) => <li><a href={`/program/${r.p.id}`}><b>{r.p.data.artist}</b> &lt;{r.p.data.title}&gt;</a></li>)}</ul>
                   <a class="slot-tix" href={items[0].p.data.ticketUrl ?? site.ticketUrl} target="_blank" rel="noopener">예매하기 →</a>
                 </div>
               ))}
@@ -45,11 +54,21 @@ const dayList = [...days].map(([d, list]) => {
   .day-h { margin: 0; font-size: 22px; }
   .day-h .display { font-size: 64px; display: block; color: var(--hl); }
   .slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
-  .slot { background: var(--paper); border: 1px solid var(--line);  padding: 18px 20px; }
+  .slot { background: var(--paper); border: 1px solid var(--line); border-left: 6px solid var(--vc); padding: 18px 20px; }
+  .slot li a { text-decoration: none; }
+  .slot li a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .daytabs { position: sticky; top: var(--header); z-index: 5; background: var(--paper); border-bottom: 1px solid var(--line); }
+  .daytabs .wrap { display: flex; gap: 6px 20px; align-items: center; flex-wrap: wrap; padding-top: 12px; padding-bottom: 12px; }
+  .daytabs a { text-decoration: none; font-weight: 700; white-space: nowrap; }
+  .daytabs a b { font-size: 22px; margin-right: 2px; }
+  .daytabs a:hover b { color: var(--hl); }
+  .legend { margin-left: auto; display: flex; gap: 14px; flex-wrap: wrap; font-size: 14px; font-weight: 600; color: var(--muted); }
+  .legend i { display: inline-block; width: 12px; height: 12px; margin-right: 6px; vertical-align: -1px; }
+  .day { scroll-margin-top: calc(var(--header) + 70px); }
   .slot-time { font-size: 36px; margin: 0; }
   .slot-venue { margin: 6px 0 10px; font-weight: 700; }
-  .slot-venue .chip { color: var(--hl); margin-right: 4px; }
+  .slot-venue .chip { color: var(--vc); margin-right: 4px; }
   .slot ul { margin: 0 0 12px; padding: 0; list-style: none; line-height: 1.6; }
   .slot-tix { font-weight: 800; text-decoration: none; }
-  @media (max-width: 700px) { .day { grid-template-columns: 1fr; } .day-h .display { display: inline; font-size: 48px; } }
+  @media (max-width: 700px) { .legend { display: none; } .daytabs a b { font-size: 18px; } .day { grid-template-columns: 1fr; } .day-h .display { display: inline; font-size: 48px; } }
 </style>
