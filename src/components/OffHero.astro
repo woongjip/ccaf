@@ -1,0 +1,107 @@
+---
+// 비시즌(축제가 끝난 뒤 ~ 다음 축제 발표 전) 첫 화면. variant: photo | type | archive
+import { getCollection } from 'astro:content';
+import { site } from '../lib/util';
+const { variant = 'photo' } = Astro.props;
+const fests = (await getCollection('festivals')).sort((a, b) => a.data.sort - b.data.sort);
+const main = fests.filter((f) => f.id === String(f.data.year));
+const n = site.next;
+const photo = '/images/archive/6a8e7bad10087.jpg';
+const pick = [2002, 2008, 2013, 2019, 2022, 2026].map((y) => {
+  const f = main.find((x) => x.data.year === y);
+  return { year: y, id: f?.id, src: f?.data.gallery[0]?.image };
+}).filter((x) => x.src);
+---
+{variant === 'photo' && (
+  <section class="oh oh-photo">
+    <img class="oh-bg" src={photo} alt="" />
+    <div class="oh-in">
+      <p class="eyebrow">{n.year} 춘천공연예술제</p>
+      <p class="display oh-big">CCAF<br />{n.year}</p>
+      <p class="oh-date">{n.dates}, 춘천</p>
+      <p class="oh-msg">{n.message}</p>
+      <div class="btns"><a class="btn accent" href="/history">지난 축제</a><a class="btn ghost" href="/homedelivery">공연 다시보기</a></div>
+    </div>
+    <p class="oh-cap">2026 춘천공연예술제 공연 장면</p>
+  </section>
+)}
+{variant === 'type' && (
+  <section class="oh oh-type">
+    <div class="oh-in">
+      <p class="eyebrow">{n.year} 춘천공연예술제</p>
+      <p class="display oh-giant">CCAF <span>{n.year}</span></p>
+      <div class="oh-row">
+        <p class="oh-date">{n.dates}, 춘천<br /><small>{n.message}</small></p>
+        <div class="btns"><a class="btn accent" href="/history">지난 축제</a><a class="btn ghost" href="/homedelivery">공연 다시보기</a></div>
+      </div>
+    </div>
+    <div class="oh-wall" aria-label="2002년부터의 포스터">
+      {main.map((f) => <a href={`/history/${f.id}`}><img src={f.data.poster} alt={`${f.data.year}`} loading="lazy" /><span>{f.data.year}</span></a>)}
+    </div>
+  </section>
+)}
+{variant === 'archive' && (
+  <section class="oh oh-arc">
+    <div class="oh-in">
+      <p class="eyebrow">{n.year} 춘천공연예술제</p>
+      <p class="display oh-big">CCAF<br />{n.year}</p>
+      <div>
+        <p class="oh-date">{n.dates}, 춘천</p>
+        <p class="oh-msg">2002년부터 이어온 여름. 다음 여름을 준비하고 있습니다.</p>
+        <div class="btns"><a class="btn" href="/history">지난 축제</a><a class="btn ghost" href="/homedelivery">공연 다시보기</a></div>
+      </div>
+    </div>
+    <div class="oh-mosaic">
+      {pick.map((p) => <a href={`/history/${p.id}`}><img src={p.src} alt="" /><span class="display">{p.year}</span></a>)}
+    </div>
+  </section>
+)}
+<style>
+  .oh { position: relative; border-bottom: 1px solid var(--line); }
+  .oh .eyebrow::before { background: var(--c-coral); }
+  .oh-big { font-size: clamp(96px, 15vw, 240px); margin: 0; line-height: .86; }
+  .oh-date { font-size: clamp(22px, 2.4vw, 32px); font-weight: 800; letter-spacing: -0.03em; margin: 0; }
+  .oh-msg { font-size: 18px; margin: 8px 0 0; font-weight: 500; }
+  .oh .btns { margin-top: 24px; }
+  .oh .btn.ghost { border-color: currentColor; color: inherit; }
+
+  /* A. 몸: 화면 가득 공연 사진 */
+  .oh-photo { min-height: min(calc(100vh - var(--header)), 860px); color: #fff; display: flex; align-items: flex-end; background: var(--c-navy); overflow: hidden; }
+  .oh-photo .oh-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 35%; }
+  .oh-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(11,34,56,.92) 0%, rgba(11,34,56,.55) 45%, rgba(11,34,56,0) 75%), linear-gradient(0deg, rgba(11,34,56,.6), rgba(11,34,56,0) 40%); }
+  .oh-photo .oh-in { position: relative; z-index: 1; padding: clamp(28px, 4vw, 56px) var(--gutter); }
+  .oh-photo .eyebrow { color: #fff; }
+  .oh-cap { position: absolute; right: var(--gutter); bottom: 16px; z-index: 1; margin: 0; font-size: 13px; color: rgba(255,255,255,.75); }
+
+  /* B. 글자: 남색 바탕 큰 글자 + 25년 포스터 벽 */
+  .oh-type { background: var(--c-navy); color: var(--c-paper); overflow: hidden; }
+  .oh-type .oh-in { padding: clamp(28px, 4vw, 56px) var(--gutter) clamp(24px, 3vw, 40px); }
+  .oh-type .eyebrow { color: var(--c-paper); }
+  .oh-giant { font-size: clamp(88px, 19vw, 330px); line-height: .82; margin: 8px 0 28px; letter-spacing: -0.04em; white-space: nowrap; }
+  .oh-giant span { color: var(--c-coral); }
+  .oh-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
+  .oh-row small { font-size: 17px; font-weight: 500; letter-spacing: 0; }
+  .oh-row .btns { margin: 0; }
+  .oh-wall { display: grid; grid-auto-flow: column; grid-auto-columns: clamp(64px, 6.5vw, 104px); gap: 4px; overflow-x: auto; padding: 0 var(--gutter) 24px; scrollbar-width: none; }
+  .oh-wall a { text-decoration: none; color: rgba(244,241,234,.7); font-size: 12px; font-weight: 700; }
+  .oh-wall img { width: 100%; aspect-ratio: 3/4; object-fit: cover; display: block; filter: grayscale(1) brightness(.85); transition: filter .25s; }
+  .oh-wall a:hover img { filter: none; }
+
+  /* C. 아카이브: 크림 바탕 + 해마다 한 장씩 */
+  .oh-arc { display: grid; grid-template-columns: 1fr 1fr; min-height: min(calc(100vh - var(--header)), 820px); background: var(--c-paper); color: var(--c-navy); }
+  .oh-arc .oh-in { padding: clamp(28px, 4vw, 56px) var(--gutter); display: flex; flex-direction: column; justify-content: space-between; gap: 32px; border-right: 1px solid var(--line); }
+  .oh-mosaic { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, 1fr); gap: 3px; background: var(--c-navy); }
+  .oh-mosaic a { position: relative; overflow: hidden; min-height: 140px; }
+  .oh-mosaic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .oh-mosaic span { position: absolute; left: 10px; bottom: 6px; color: #fff; font-size: 30px; text-shadow: 0 1px 8px rgba(0,0,0,.5); }
+
+  @media (max-width: 900px) {
+    .oh-photo { min-height: 640px; }
+    .oh-photo .oh-bg { object-position: 62% center; }
+    .oh-photo::after { background: linear-gradient(0deg, rgba(11,34,56,.95) 0%, rgba(11,34,56,.6) 50%, rgba(11,34,56,.1) 100%); }
+    .oh-cap { top: 12px; bottom: auto; }
+    .oh-arc { grid-template-columns: 1fr; }
+    .oh-arc .oh-in { border-right: 0; }
+    .oh-mosaic { grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(2, 120px); }
+  }
+</style>

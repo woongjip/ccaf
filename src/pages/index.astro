@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import PerfCard from '../components/PerfCard.astro';
+import OffHero from '../components/OffHero.astro';
 import { getCollection } from 'astro:content';
 import { site, fmtDate } from '../lib/util';
 
@@ -12,9 +13,12 @@ const festivals = (await getCollection('festivals')).sort((a, b) => b.data.sort 
 const venues = new Set(perfs.map((p) => p.data.venue)).size;
 const now = new Date();
 const off = mode === 'offseason';
+const offVariant = (site as any).offseasonHero ?? 'poster';
+const newOff = off && offVariant !== 'poster';
 ---
 <Base>
-  <section class="hero">
+  {newOff && <OffHero variant={offVariant} />}
+  {!newOff && <section class="hero">
     <div class="hero-block">
       {off ? (
         <>
@@ -48,7 +52,7 @@ const off = mode === 'offseason';
       <img src={cur.keyVisual} alt={`${cur.year} 춘천공연예술제 포스터`} />
       {off && <figcaption><span class="num">{cur.year}</span> {cur.title} {cur.subtitle} <a href="/festival">돌아보기 →</a></figcaption>}
     </figure>
-  </section>
+  </section>}
 
   <section class="facts">
     <div><p class="display">2002</p><p>춘천무용축제로 시작</p></div>
