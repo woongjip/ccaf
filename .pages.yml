@@ -43,6 +43,12 @@ content:
           - { name: dates, label: 예정 기간, type: string }
           - { name: message, label: 안내 문구, type: string }
       - { name: ticketUrl, label: 기본 예매 링크 (bookon), type: string }
+      - name: offseasonPhoto
+        label: 비시즌 첫 화면 사진 (축제가 끝난 뒤 홈 화면)
+        type: object
+        fields:
+          - { name: image, label: 사진 (가로로 넓은 공연 사진), type: image }
+          - { name: caption, label: 사진 설명 (작품·사진가), type: string }
       - name: ticker
         label: 상단 공지 띠 (비워두면 숨김)
         type: object
