@@ -34,14 +34,14 @@
     "blog": "https://blog.naver.com/ccafestival"
   },
   "homeGallery": [
-    "/images/6a8e7c38b438f_800.jpg",
-    "/images/6a8e7c8fc9ffc_800.jpg",
-    "/images/6a8e7bdf91c06_800.jpg",
-    "/images/6a8e7bdf95395_800.jpg",
-    "/images/6a8e7c0c421b4_800.jpg",
-    "/images/6a8e7bad10087_800.jpeg",
-    "/images/6a8e7bcfde20e_800.jpeg",
-    "/images/6a8e7bdf9406f_800.jpg"
+    "/images/2024/namdalli.jpg",
+    "/images/2024/goblin.jpg",
+    "/images/2024/ohmylife2.jpg",
+    "/images/2024/bando.jpg",
+    "/images/2024/ohmylife.jpg",
+    "/images/2024/ohhelen.jpg",
+    "/images/2024/momro.jpg",
+    "/images/2024/iyagi.jpg"
   ],
   "ticker": {
     "text": "2026 공연 영상, 홈딜리버리에서 다시 보실 수 있습니다",
@@ -49,7 +49,21 @@
   },
   "offseasonHero": "photo",
   "offseasonPhoto": {
-    "image": "/images/archive/6a8e7bad10087.jpg",
-    "caption": "2026 춘천공연예술제 공연 장면"
-  }
+    "image": "/images/2024/csense-hero.jpg",
+    "caption": "2024 춘천공연예술제 C.SENSE (사진 우종덕)"
+  },
+  "behindGallery": [
+    {
+      "image": "/images/2024/behind-setup.jpg",
+      "caption": "공연 전, 로비를 꾸리는 스태프"
+    },
+    {
+      "image": "/images/2024/behind-desk.jpg",
+      "caption": "티켓 데스크의 자원활동가"
+    },
+    {
+      "image": "/images/2024/behind-bar.jpg",
+      "caption": "성암교회 음악 공연의 CCAF BAR"
+    }
+  ]
 }

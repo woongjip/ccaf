@@ -64,9 +64,16 @@ content:
           - { name: hours, label: 운영 시간, type: string }
           - { name: address, label: 주소, type: string }
       - name: homeGallery
-        label: 홈 화면 사진
+        label: 홈 화면 사진 (1~4번 홈딜리버리, 5~8번 축제 소개 옆 사진. 무용·음악·연극·어린이를 골고루)
         type: image
         list: true
+      - name: behindGallery
+        label: 무대 뒤, 객석 앞 사진 (스태프·자원활동가·관객, 3장)
+        type: object
+        list: true
+        fields:
+          - { name: image, label: 사진, type: image }
+          - { name: caption, label: 사진 설명, type: string }
 
   - name: festival-intro
     label: 📝 올해 축제 소개글

@@ -181,8 +181,8 @@ h2 { font-size: clamp(26px, 3vw, 40px); }
 .perf-actions { display: flex; gap: 20px; align-items: center; margin-top: auto; padding-top: 4px; }
 .perf-body > .meta { margin-bottom: 18px; }
 .perf-actions a { font-size: 14px; font-weight: 700; padding: 6px 0; text-decoration: none; }
-.perf-actions a.tix { background: var(--accent); color: var(--accent-ink); padding: 7px 14px; border-radius: 999px; }
-.perf-actions a.tix:hover { background: var(--ink); color: var(--paper); }
+.perf-actions a.tix { border-bottom: 2px solid var(--accent); }
+.perf-actions a.tix:hover { background: var(--accent); color: var(--accent-ink); }
 .perf-actions a + a { color: var(--muted); }
 .perf-actions a + a:hover { color: var(--ink); text-decoration: underline; }
 
