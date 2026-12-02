@@ -34,14 +34,14 @@
     "blog": "https://blog.naver.com/ccafestival"
   },
   "homeGallery": [
-    "/images/2024/namdalli.jpg",
-    "/images/2024/goblin.jpg",
-    "/images/2024/ohmylife2.jpg",
-    "/images/2024/bando.jpg",
-    "/images/2024/ohmylife.jpg",
-    "/images/2024/ohhelen.jpg",
-    "/images/2024/momro.jpg",
-    "/images/2024/iyagi.jpg"
+    "/images/2025r/leeyunkyung.jpg",
+    "/images/2026r/01-card.jpg",
+    "/images/2026r/02-card.jpg",
+    "/images/2025r/kangyunmi.jpg",
+    "/images/2026r/home-breakthrough.jpg",
+    "/images/2026r/home-greybysilver.jpg",
+    "/images/2026r/home-greenpig.jpg",
+    "/images/2026r/home-kids.jpg"
   ],
   "ticker": {
     "text": "2026 공연 영상, 홈딜리버리에서 다시 보실 수 있습니다",
@@ -49,8 +49,8 @@
   },
   "offseasonHero": "photo",
   "offseasonPhoto": {
-    "image": "/images/2024/csense-hero.jpg",
-    "caption": "2024 춘천공연예술제 C.SENSE (사진 우종덕)"
+    "image": "/images/2026r/hero-misfit.jpg",
+    "caption": "2026 춘천공연예술제 MISFIT 프로젝트 〈36.5°C〉 (사진 우종덕)"
   },
   "behindGallery": [
     {

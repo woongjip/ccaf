@@ -132,7 +132,9 @@ content:
             - { value: etc, label: 기타 }
       - { name: venue, label: 공연장, type: string }
       - { name: sessions, label: 공연 일시 (예 2027-08-10T19:30), type: string, list: true }
-      - { name: image, label: 대표 이미지, type: image }
+      - { name: image, label: 대표 이미지 (카드용, 가로 900px 정도), type: image }
+      - { name: cover, label: 상세 페이지 큰 사진 (가로 1800px 정도, 비우면 대표 이미지), type: image }
+      - { name: credit, label: 사진가 이름, type: string }
       - { name: ticketUrl, label: bookon 공연 페이지 링크 (작품별 주소), type: string }
       - { name: runtime, label: 러닝타임 (선택), type: string }
       - { name: age, label: 관람 연령 (선택), type: string }

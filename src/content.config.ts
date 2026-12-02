@@ -33,6 +33,8 @@ const performances = defineCollection({
     venue: z.string(),
     sessions: z.array(z.string()),
     image: z.string().optional(),
+    cover: z.string().optional(),
+    credit: z.string().optional(),
     ticketUrl: z.string().optional(),
     runtime: z.string().optional(),
     age: z.string().optional(),
