@@ -15,13 +15,15 @@ const pick = [2002, 2008, 2013, 2019, 2022, 2026].map((y) => {
 ---
 {variant === 'photo' && (
   <section class="oh oh-photo">
-    <img class="oh-bg" src={photo} alt="" />
+    <img class="oh-bg" src={photo} alt="" fetchpriority="high" decoding="async" />
     <div class="oh-in">
-      <p class="eyebrow">{n.year} 춘천공연예술제</p>
-      <p class="display oh-big">CCAF<br />{n.year}</p>
-      <p class="oh-date">{n.dates}, 춘천</p>
-      <p class="oh-msg">{n.message}</p>
-      <div class="btns"><a class="btn accent" href="/history">지난 축제</a><a class="btn ghost" href="/homedelivery">공연 다시보기</a></div>
+      <p class="eyebrow">춘천공연예술제 Chuncheon Arts Festival</p>
+      <p class="oh-big"><span class="oh-ko">다음 여름,</span><em class="display">{n.year}</em></p>
+      <div class="oh-foot">
+        <p class="oh-date">{n.dates}, 춘천</p>
+        <p class="oh-msg">{n.message}</p>
+        <div class="btns"><a class="btn light" href="/history">지난 축제</a><a class="btn ghost-light" href="/homedelivery">공연 다시보기</a></div>
+      </div>
     </div>
     {caption && <p class="oh-cap">{caption}</p>}
   </section>
@@ -33,7 +35,7 @@ const pick = [2002, 2008, 2013, 2019, 2022, 2026].map((y) => {
       <p class="display oh-giant">CCAF <span>{n.year}</span></p>
       <div class="oh-row">
         <p class="oh-date">{n.dates}, 춘천<br /><small>{n.message}</small></p>
-        <div class="btns"><a class="btn accent" href="/history">지난 축제</a><a class="btn ghost" href="/homedelivery">공연 다시보기</a></div>
+        <div class="btns"><a class="btn light" href="/history">지난 축제</a><a class="btn ghost" href="/homedelivery">공연 다시보기</a></div>
       </div>
     </div>
     <div class="oh-wall" aria-label="2002년부터의 포스터">
@@ -59,27 +61,31 @@ const pick = [2002, 2008, 2013, 2019, 2022, 2026].map((y) => {
 )}
 <style>
   .oh { position: relative; border-bottom: 1px solid var(--line); }
-  .oh .eyebrow::before { background: var(--c-coral); }
   .oh-big { font-size: clamp(96px, 15vw, 240px); margin: 0; line-height: .86; }
-  .oh-date { font-size: clamp(22px, 2.4vw, 32px); font-weight: 800; letter-spacing: -0.03em; margin: 0; }
+  .oh-date { font-family: var(--serif-ko); font-size: clamp(22px, 2.4vw, 32px); font-weight: 600; letter-spacing: -0.04em; margin: 0; }
   .oh-msg { font-size: 18px; margin: 8px 0 0; font-weight: 500; }
   .oh .btns { margin-top: 24px; }
   .oh .btn.ghost { border-color: currentColor; color: inherit; }
 
-  /* A. 몸: 화면 가득 공연 사진 */
-  .oh-photo { min-height: min(calc(100vh - var(--header)), 860px); color: #fff; display: flex; align-items: flex-end; background: var(--c-navy); overflow: hidden; }
+  /* A. 몸: 화면 가득 공연 사진. 글자는 비대칭으로 — 왼쪽 아래 큰 연도, 오른쪽 아래 안내 */
+  .oh-photo { min-height: min(calc(100vh - var(--header)), 900px); color: #fff; display: flex; background: var(--c-navy); overflow: hidden; }
   .oh-photo .oh-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 35%; }
-  .oh-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(11,34,56,.92) 0%, rgba(11,34,56,.55) 45%, rgba(11,34,56,0) 75%), linear-gradient(0deg, rgba(11,34,56,.6), rgba(11,34,56,0) 40%); }
-  .oh-photo .oh-in { position: relative; z-index: 1; padding: clamp(28px, 4vw, 56px) var(--gutter); }
-  .oh-photo .eyebrow { color: #fff; }
-  .oh-cap { position: absolute; right: var(--gutter); bottom: 16px; z-index: 1; margin: 0; font-size: 13px; color: rgba(255,255,255,.75); }
+  .oh-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(11,34,56,.78) 0%, rgba(11,34,56,.25) 42%, rgba(11,34,56,0) 65%), linear-gradient(180deg, rgba(11,34,56,.35), rgba(11,34,56,0) 22%); }
+  .oh-photo .oh-in { position: relative; z-index: 1; flex: 1; display: grid; grid-template-columns: 1fr minmax(260px, 380px); grid-template-rows: auto 1fr; gap: 24px clamp(24px, 5vw, 80px); padding: clamp(24px, 3vw, 40px) var(--gutter) clamp(28px, 4vw, 56px); }
+  .oh-photo .eyebrow { color: #fff; grid-column: 1 / -1; }
+  .oh-big { grid-column: 1; align-self: end; margin: 0; display: flex; flex-direction: column; }
+  .oh-ko { font-family: var(--serif-ko); font-weight: 400; font-size: clamp(26px, 3.2vw, 48px); letter-spacing: -0.05em; margin: 0 0 0 .1em; }
+  .oh-big em { font-size: clamp(132px, 22vw, 380px); line-height: .8; letter-spacing: -0.05em; margin-left: -0.04em; }
+  .oh-foot { grid-column: 2; align-self: end; padding-bottom: 8px; border-top: 1px solid rgba(255,255,255,.5); padding-top: 18px; }
+  .oh-photo .oh-msg { color: rgba(255,255,255,.85); }
+  .oh-cap { position: absolute; right: var(--gutter); top: clamp(24px, 3vw, 40px); z-index: 1; margin: 0; font-size: 12px; color: rgba(255,255,255,.75); }
 
   /* B. 글자: 남색 바탕 큰 글자 + 25년 포스터 벽 */
   .oh-type { background: var(--c-navy); color: var(--c-paper); overflow: hidden; }
   .oh-type .oh-in { padding: clamp(28px, 4vw, 56px) var(--gutter) clamp(24px, 3vw, 40px); }
   .oh-type .eyebrow { color: var(--c-paper); }
   .oh-giant { font-size: clamp(88px, 19vw, 330px); line-height: .82; margin: 8px 0 28px; letter-spacing: -0.04em; white-space: nowrap; }
-  .oh-giant span { color: var(--c-coral); }
+  .oh-giant span { font-style: italic; }
   .oh-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
   .oh-row small { font-size: 17px; font-weight: 500; letter-spacing: 0; }
   .oh-row .btns { margin: 0; }
@@ -97,10 +103,13 @@ const pick = [2002, 2008, 2013, 2019, 2022, 2026].map((y) => {
   .oh-mosaic span { position: absolute; left: 10px; bottom: 6px; color: #fff; font-size: 30px; text-shadow: 0 1px 8px rgba(0,0,0,.5); }
 
   @media (max-width: 900px) {
-    .oh-photo { min-height: 640px; }
+    .oh-photo { min-height: calc(100svh - var(--header) - 36px); }
     .oh-photo .oh-bg { object-position: 62% center; }
-    .oh-photo::after { background: linear-gradient(0deg, rgba(11,34,56,.95) 0%, rgba(11,34,56,.6) 50%, rgba(11,34,56,.1) 100%); }
-    .oh-cap { top: 12px; bottom: auto; }
+    .oh-photo::after { background: linear-gradient(0deg, rgba(11,34,56,.92) 0%, rgba(11,34,56,.55) 45%, rgba(11,34,56,.05) 75%); }
+    .oh-photo .oh-in { grid-template-columns: 1fr; grid-template-rows: auto 1fr auto; }
+    .oh-big { grid-column: 1; }
+    .oh-foot { grid-column: 1; }
+    .oh-cap { top: auto; bottom: auto; position: relative; display: none; }
     .oh-arc { grid-template-columns: 1fr; }
     .oh-arc .oh-in { border-right: 0; }
     .oh-mosaic { grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(2, 120px); }
