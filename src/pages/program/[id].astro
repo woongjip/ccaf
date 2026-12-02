@@ -79,10 +79,9 @@ const first = d.sessions[0] ? fmtSession(d.sessions[0]) : '';
   .pd-facts small { color: var(--muted); font-weight: 500; font-size: 14px; }
   .pd-side .btns { margin-top: 0; }
   .pd-note { color: var(--muted); font-size: 14px; margin-top: 18px; }
-  .pd-gallery { display: grid; grid-template-columns: 1.4fr 1fr; gap: 12px; margin-top: 56px; align-items: start; }
-  .pd-gallery img { width: 100%; object-fit: cover; aspect-ratio: 4/3; }
-  .pd-gallery img:nth-child(3n+1) { aspect-ratio: 4/5; grid-row: span 2; }
-  .pd-gallery img:only-child { grid-column: 1 / -1; grid-row: auto; aspect-ratio: 3/2; }
+  .pd-gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 56px; }
+  .pd-gallery img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 4/3; }
+  .pd-gallery img:first-child:nth-last-child(2n+1) { grid-column: 1 / -1; aspect-ratio: 3/2; }
   .pd-more { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 24px; padding-bottom: 72px; border-top: 1px solid var(--hair); }
   .pd-bar { display: none; }
   @media (max-width: 860px) {
