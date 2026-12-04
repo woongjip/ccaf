@@ -1,30 +1,26 @@
 /*
-  CCAF 브랜드 컬러 (고유색, 매년 동일 — 포스터 색과 무관하게 유지)
+  CCAF 브랜드 컬러 (고유색, 매년 동일 — 포스터 색과 무관하게 유지)  · 2026-12 A안 '로고 블루'로 변경
   ─ 주색   소양 네이비  #0B2238  호수의 밤, 공연이 시작되는 어둠. 글자·로고·진한 면
-  ─ 시그니처 커튼콜 코랄 #FF6B4A  무대 조명과 박수의 온기. 넓은 면·버튼·태그 배경에만 (글자색 금지)
-  ─ 보조   깊은 호수   #0B3D5C  어두운 섹션 배경, 코랄과 짝
-  ─ 로고   CCAF 블루   #0068B7  공식 로고 심볼 색(AI 원본). 링크·강조 글자·포커스 (미색 위 대비 5:1 이상)
-  ─ 바탕   무대 미색   #F4F1EA  기본 배경 (순백 대신 종이 질감)
-  ─ 중립   안개 #E6E4DE(soft) · 물안개 선(hair) · 회색 글자(muted) — 모두 네이비에서 파생
-  사용 비율 가이드: 미색 60 · 네이비 30 · 코랄 10. 코랄 위 글자는 항상 네이비.
-  로고: 공식 로고 그대로(심볼 #0068B7, 글자 #595757). 어두운 바탕은 _w, 코랄·사진 위는 _ww(전체 흰색). 색 변경·변형 금지.
+  ─ 기능색 CCAF 블루   #0068B7  공식 로고 심볼 색. '예매' 버튼(흰 글자), 링크·포커스
+  ─ 보조   깊은 호수   #0B3D5C  어두운 섹션 배경
+  ─ 바탕   안개 흰색   #F2F4F5  차가운 물안개빛 흰색 (따뜻한 미색은 쓰지 않음)
+  ─ 중립   soft · hair · muted — 모두 네이비에서 파생
+  사용 비율 가이드: 바탕 60 · 네이비 35 · 블루 5. 블루는 예매·링크에만.
+  로고: 공식 로고 그대로(심볼 #0068B7, 글자 #595757). 어두운 바탕은 _w, 사진 위는 _ww(전체 흰색). 색 변경·변형 금지.
   포스터·공연 사진은 이 색 체계 '안에' 액자처럼 놓이고, 사이트 색을 바꾸지 않는다.
-
-  편집 디자인 방향(2026-12): 코랄은 '예매' 버튼에만 쓴다(기능색). 나머지 강조는 네이비 글자와 사진의 색으로.
   서체: 제목 Noto Serif KR(한글) + Instrument Serif(영문·숫자), 본문 Pretendard.
   선은 가늘게(hair), 상자 대신 여백으로 구획한다.
 */
 :root {
   --c-navy: #0b2238;
-  --c-coral: #ff6b4a;
   --c-deep: #0b3d5c;
   --c-blue: #0068b7; /* 공식 로고 심볼 색 */
-  --c-paper: #f4f1ea;
+  --c-paper: #f2f4f5;
 
   --ink: var(--c-navy);
   --paper: var(--c-paper);
-  --accent: var(--c-coral);
-  --accent-ink: var(--c-navy);
+  --accent: var(--c-blue);
+  --accent-ink: #ffffff;
   --accent2: var(--c-deep);
   --hl: var(--c-blue);
   --soft: color-mix(in srgb, var(--ink) 6%, var(--paper));
@@ -146,7 +142,7 @@ h2 { font-size: clamp(26px, 3vw, 40px); }
 
 /* ---------- Buttons / chips ---------- */
 .btns { display: flex; flex-wrap: wrap; gap: 8px; margin: 32px 0 0; }
-/* 버튼: 기본은 네이비, .ghost는 선만. 코랄(.accent)은 예매 전용 */
+/* 버튼: 기본은 네이비, .ghost는 선만. 블루(.accent)는 예매 전용 */
 .btn { display: inline-flex; align-items: center; gap: 10px; padding: 13px 22px; background: var(--ink); color: var(--paper); text-decoration: none; font-weight: 700; font-size: 16px; border: 1px solid var(--ink); border-radius: 999px; transition: background .15s, color .15s; }
 .btn::after { content: '→'; transition: transform .15s; }
 .btn:hover::after { transform: translateX(3px); }
@@ -237,13 +233,3 @@ details.faq .a p { margin: 0 0 .8em; }
 @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .ticker-track { animation: none; padding-left: var(--gutter); } }
 
-/* ── 색 시안 비교 (design/palette 미리보기 전용, 병합 시 하나만 남김) ──
-   A 로고 블루: 공식 로고 심볼 색을 예매색으로. 바탕은 차가운 안개빛 흰색.
-   B 무대 조명: 바탕은 중성 흰색, 예매는 핀 조명 노랑. 극장의 어둠과 빛.
-   C 소양 틸:   바탕은 물안개빛, 예매는 소양강·의암호의 청록. */
-html[data-p="a"] { --c-paper: #f2f4f5; --accent: #0068b7; --accent-ink: #ffffff; }
-html[data-p="b"] { --c-paper: #f6f6f4; --c-navy: #111a24; --accent: #ffc72c; --accent-ink: #111a24; }
-html[data-p="c"] { --c-paper: #edf2f1; --c-navy: #0b2a33; --accent: #0e8079; --accent-ink: #ffffff; }
-.pal-switch { position: fixed; left: 12px; bottom: 12px; z-index: 999; display: flex; flex-wrap: wrap; gap: 4px; align-items: center; background: #fff; color: #111; border: 1px solid #ccc; border-radius: 999px; padding: 4px 6px 4px 12px; font: 600 12px/1 var(--sans); box-shadow: 0 4px 16px rgba(0,0,0,.15); max-width: calc(100vw - 24px); }
-.pal-switch button { font: inherit; border: 0; background: #eee; color: #111; border-radius: 999px; padding: 7px 10px; cursor: pointer; }
-.pal-switch button.on { background: #111; color: #fff; }
