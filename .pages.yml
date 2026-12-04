@@ -1,7 +1,7 @@
 # Pages CMS 설정 (https://app.pagescms.org 에서 GitHub 계정으로 로그인해 편집)
 media:
-  input: public/images/uploads
-  output: /images/uploads
+  input: public/images
+  output: /images
 
 content:
   - name: settings
