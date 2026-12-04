@@ -56,3 +56,8 @@ npm run build    # dist/ 생성
 - `ccaf-h` 가로형 한영 · `ccaf-h-ko` 가로형 한글 · `ccaf-v` 세로형 · `ccaf-en-h`/`ccaf-en-v` CCAF 영문 · `ccaf-symbol` 심볼 · `tenspoons-h` 사단법인 텐스푼
 - 공식 색: 심볼 #0068B7, 국문 #595757, 영문 #9FA0A0
 
+
+## 편집기 저장이 안전한 이유 (관리자용)
+- 사이트 설정·공연·공지 등 모든 칸은 비워 두거나 형식이 조금 달라도 홈페이지가 깨지지 않게 기본값으로 읽습니다 (`src/lib/site.ts`, `src/content.config.ts`).
+- 저장할 때마다 GitHub에서 자동 점검이 돕니다 (`.github/workflows/check.yml`, `npm run check`). 문제가 있으면 저장한 사람에게 메일이 가고, 홈페이지는 마지막 정상 버전이 유지됩니다.
+- 규칙: 사진은 `public/images` 바로 아래에만(하위 폴더 금지). 내용 파일에 새 항목을 넣으면 `.pages.yml`에도 칸을 추가 (없으면 편집기 저장 시 지워짐).

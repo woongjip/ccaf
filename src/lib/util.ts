@@ -1,4 +1,4 @@
-import site from '../data/site.json';
+import { site } from './site';
 
 export const GENRES: Record<string, { ko: string; en: string }> = {
   dance: { ko: '무용', en: 'Dance' },

@@ -1,0 +1,18 @@
+name: 홈페이지 점검 (편집기 설정·빌드)
+# 편집기(Pages CMS)에서 저장하거나 코드를 올릴 때마다 자동으로 실행된다.
+# 실패하면 GitHub이 저장한 사람에게 메일을 보낸다. 홈페이지는 마지막 정상 버전이 그대로 유지된다.
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - name: 편집기 설정과 내용이 맞는지 점검
+        run: npm run check
+      - name: 홈페이지 빌드
+        run: npm run build
