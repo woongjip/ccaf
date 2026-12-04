@@ -26,6 +26,7 @@ const isActive = (href: string) => path === href || (href !== '/' && path.starts
 <html lang={lang}>
 <head>
   <meta charset="utf-8" />
+  <script is:inline>try{var q=new URLSearchParams(location.search).get('p');if(q!==null)localStorage.setItem('ccaf-p',q);var p=localStorage.getItem('ccaf-p');if(p)document.documentElement.dataset.p=p;}catch(e){}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{fullTitle}</title>
   <meta name="description" content={desc} />
@@ -146,5 +147,10 @@ const isActive = (href: string) => path === href || (href !== '/' && path.starts
       if (img.complete && img.naturalWidth === 0) fallback(); else img.addEventListener('error', fallback);
     });
   </script>
+  <div class="pal-switch" aria-label="색 시안 비교 (미리보기 전용)">
+    <span>색 시안</span>
+    <button data-v="">지금</button><button data-v="a">A 로고 블루</button><button data-v="b">B 무대 조명</button><button data-v="c">C 소양 틸</button>
+  </div>
+  <script is:inline>(function(){var b=document.querySelectorAll('.pal-switch button');function m(){var c=document.documentElement.dataset.p||'';b.forEach(function(x){x.classList.toggle('on',x.dataset.v===c)})}b.forEach(function(x){x.onclick=function(){var v=x.dataset.v;if(v)document.documentElement.dataset.p=v;else delete document.documentElement.dataset.p;try{localStorage.setItem('ccaf-p',v)}catch(e){}m()}});m()})();</script>
 </body>
 </html>

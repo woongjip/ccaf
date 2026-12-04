@@ -236,3 +236,14 @@ details.faq .a p { margin: 0 0 .8em; }
 .ticker:hover .ticker-track { animation-play-state: paused; }
 @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .ticker-track { animation: none; padding-left: var(--gutter); } }
+
+/* ── 색 시안 비교 (design/palette 미리보기 전용, 병합 시 하나만 남김) ──
+   A 로고 블루: 공식 로고 심볼 색을 예매색으로. 바탕은 차가운 안개빛 흰색.
+   B 무대 조명: 바탕은 중성 흰색, 예매는 핀 조명 노랑. 극장의 어둠과 빛.
+   C 소양 틸:   바탕은 물안개빛, 예매는 소양강·의암호의 청록. */
+html[data-p="a"] { --c-paper: #f2f4f5; --accent: #0068b7; --accent-ink: #ffffff; }
+html[data-p="b"] { --c-paper: #f6f6f4; --c-navy: #111a24; --accent: #ffc72c; --accent-ink: #111a24; }
+html[data-p="c"] { --c-paper: #edf2f1; --c-navy: #0b2a33; --accent: #0e8079; --accent-ink: #ffffff; }
+.pal-switch { position: fixed; left: 12px; bottom: 12px; z-index: 999; display: flex; flex-wrap: wrap; gap: 4px; align-items: center; background: #fff; color: #111; border: 1px solid #ccc; border-radius: 999px; padding: 4px 6px 4px 12px; font: 600 12px/1 var(--sans); box-shadow: 0 4px 16px rgba(0,0,0,.15); max-width: calc(100vw - 24px); }
+.pal-switch button { font: inherit; border: 0; background: #eee; color: #111; border-radius: 999px; padding: 7px 10px; cursor: pointer; }
+.pal-switch button.on { background: #111; color: #fff; }
