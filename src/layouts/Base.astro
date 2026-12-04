@@ -141,7 +141,7 @@ const isActive = (href: string) => path === href || (href !== '/' && path.starts
       const fallback = () => {
         if (img.dataset.fb) return; img.dataset.fb = '1';
         const p = img.getAttribute('src')!.replace('/images/', '');
-        img.src = p.startsWith('board/') ? `https://cdn.quv.kr/k98f4jpyd/board/image/${p.slice(6)}` : `https://cdn.quv.kr/k98f4jpyd/up/${p}`;
+        img.src = p.startsWith('board-') ? `https://cdn.quv.kr/k98f4jpyd/board/image/${p.slice(6)}` : `https://cdn.quv.kr/k98f4jpyd/up/${p}`;
       };
       if (img.complete && img.naturalWidth === 0) fallback(); else img.addEventListener('error', fallback);
     });

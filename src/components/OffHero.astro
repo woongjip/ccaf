@@ -6,7 +6,7 @@ const { variant = 'photo' } = Astro.props;
 const fests = (await getCollection('festivals')).sort((a, b) => a.data.sort - b.data.sort);
 const main = fests.filter((f) => f.id === String(f.data.year));
 const n = site.next;
-const photo = (site as any).offseasonPhoto?.image || '/images/archive/6a8e7bad10087.jpg';
+const photo = (site as any).offseasonPhoto?.image || '/images/archive-6a8e7bad10087.jpg';
 const caption = (site as any).offseasonPhoto?.caption ?? '';
 const pick = [2002, 2008, 2013, 2019, 2022, 2026].map((y) => {
   const f = main.find((x) => x.data.year === y);
