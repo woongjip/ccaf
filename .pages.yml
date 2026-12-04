@@ -43,6 +43,13 @@ content:
           - { name: dates, label: 예정 기간, type: string }
           - { name: message, label: 안내 문구, type: string }
       - { name: ticketUrl, label: 기본 예매 링크 (bookon), type: string }
+      - name: offseasonHero
+        label: 비시즌 첫 화면 방식
+        type: select
+        options:
+          values:
+            - { value: photo, label: 공연 사진 전면 }
+            - { value: poster, label: 포스터 }
       - name: offseasonPhoto
         label: 비시즌 첫 화면 사진 (축제가 끝난 뒤 홈 화면)
         type: object
@@ -63,6 +70,15 @@ content:
           - { name: email, label: 이메일, type: string }
           - { name: hours, label: 운영 시간, type: string }
           - { name: address, label: 주소, type: string }
+      - name: social
+        label: SNS 링크
+        type: object
+        fields:
+          - { name: youtube, label: 유튜브, type: string }
+          - { name: instagram, label: 인스타그램, type: string }
+          - { name: facebook, label: 페이스북, type: string }
+          - { name: kakao, label: 카카오톡 채널, type: string }
+          - { name: blog, label: 블로그, type: string }
       - name: homeGallery
         label: 홈 화면 사진 (1~4번 홈딜리버리, 5~8번 축제 소개 옆 사진. 무용·음악·연극·어린이를 골고루)
         type: image
@@ -152,6 +168,7 @@ content:
       default: { sort: year, order: desc }
     fields:
       - { name: year, label: 연도, type: number }
+      - { name: source, label: 옛 홈페이지 주소 (참고용), type: string }
       - { name: sort, label: 정렬값 (보통 연도와 같게), type: number }
       - { name: title, label: 축제명, type: string }
       - { name: period, label: 기간, type: string }
@@ -191,6 +208,14 @@ content:
       primary: question
     fields:
       - { name: question, label: 질문, type: string }
+      - name: lang
+        label: 언어
+        type: select
+        default: ko
+        options:
+          values:
+            - { value: ko, label: 한국어 }
+            - { value: en, label: English }
       - name: category
         label: 분류
         type: select

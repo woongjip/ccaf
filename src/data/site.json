@@ -57,5 +57,13 @@
       "image": "/images/2024-behind-bar.jpg",
       "caption": "성암교회 음악 공연의 CCAF BAR"
     }
-  ]
+  ],
+  "offseasonHero": "photo",
+  "social": {
+    "youtube": "https://www.youtube.com/user/chuncheonartsfest",
+    "instagram": "https://www.instagram.com/ccafestival/",
+    "facebook": "https://www.facebook.com/ccafestival",
+    "kakao": "http://pf.kakao.com/_gUxaHxb",
+    "blog": "https://blog.naver.com/ccafestival"
+  }
 }
