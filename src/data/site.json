@@ -25,10 +25,6 @@
     "image": "/images/2026r-hero-misfit.jpg",
     "caption": "2026 춘천공연예술제 MISFIT 프로젝트 〈36.5°C〉 (사진 우종덕)"
   },
-  "ticker": {
-    "text": "2026 공연 영상, 홈딜리버리에서 다시 보실 수 있습니다",
-    "url": "/homedelivery"
-  },
   "contact": {
     "phone": "033-251-0545",
     "email": "ccaf@hanmail.net",
@@ -60,10 +56,6 @@
     {
       "image": "/images/2024-behind-desk.jpg",
       "caption": "티켓 데스크의 자원활동가"
-    },
-    {
-      "image": "/images/2024-behind-bar.jpg",
-      "caption": "성암교회 음악 공연의 CCAF BAR"
     }
   ]
 }
