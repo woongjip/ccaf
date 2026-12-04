@@ -194,7 +194,7 @@ content:
       - name: category
         label: 분류
         type: select
-        options: { values: [예매, 작품 공모, 축제, 기타] }
+        options: { values: [예매, 작품 공모, 축제, 참여, 기타, Booking, Festival] }
       - { name: order, label: 정렬 순서, type: number }
       - { name: body, label: 답변, type: rich-text }
 
