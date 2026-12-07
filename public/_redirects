@@ -47,3 +47,5 @@
 /policy_service   /privacy         301
 /join             /                301
 /mypage           /                301
+# 옛 게시판 글 주소
+/module/board/*   /notice          301
