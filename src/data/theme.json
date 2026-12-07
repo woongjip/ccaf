@@ -1,0 +1,12 @@
+{
+  "accent": "#0068b7",
+  "ink": "#0b2238",
+  "paper": "#f2f4f5",
+  "deep": "#0b3d5c",
+  "headingFont": "serif",
+  "bodySize": "17",
+  "buttonShape": "pill",
+  "imageCorners": "0",
+  "headerStyle": "light",
+  "customCss": ""
+}

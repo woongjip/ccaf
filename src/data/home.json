@@ -1,0 +1,80 @@
+{
+  "sections": [
+    {
+      "type": "hero",
+      "style": "auto"
+    },
+    {
+      "type": "manifesto",
+      "eyebrow": "십시일반 十匙一飯",
+      "text": "열 개의 숟가락이 모여 한 그릇이 되듯, 예술가와 스태프와 관객이 조금씩 내어 함께 만드는 축제.",
+      "sub": "2002년 춘천무용축제로 시작해, 매년 8월 춘천의 극장과 교회와 도서관에서 몸과 소리의 동시대 공연을 엽니다. 현대무용, 재즈와 동시대 음악, 연극, 어린이 공연까지. {year}년에는 {count}개 작품이 {venues}곳의 무대에 올랐습니다.",
+      "linkLabel": "축제 소개",
+      "linkUrl": "/about",
+      "images": []
+    },
+    {
+      "type": "behind",
+      "eyebrow": "무대 뒤, 객석 앞",
+      "heading": "축제는 무대 위에서만\n만들어지지 않습니다",
+      "text": "스태프와 자원활동가, 그리고 매년 다시 찾아오는 관객이 함께 여름을 만듭니다.",
+      "linkLabel": "자원활동가 함께하기",
+      "linkUrl": "/volunteers",
+      "photos": []
+    },
+    {
+      "type": "program",
+      "heading": "{year} 프로그램",
+      "count": 7,
+      "showOffseason": false
+    },
+    {
+      "type": "news_join",
+      "newsHeading": "소식",
+      "count": 5,
+      "joinHeading": "함께하기",
+      "items": [
+        {
+          "title": "작품 공모",
+          "desc": "매년 봄, 전 장르",
+          "url": "/application"
+        },
+        {
+          "title": "자원활동가",
+          "desc": "축제를 함께 운영",
+          "url": "/volunteers"
+        },
+        {
+          "title": "무대기술워크숍",
+          "desc": "현장에서 배우는 무대",
+          "url": "/workshop"
+        },
+        {
+          "title": "한그릇관객단",
+          "desc": "깊이 보는 시민 관객",
+          "url": "/onebowl"
+        },
+        {
+          "title": "후원하기",
+          "desc": "마지막 한 숟가락",
+          "url": "/donation"
+        }
+      ]
+    },
+    {
+      "type": "homedelivery",
+      "eyebrow": "Home Delivery",
+      "heading": "홈딜리버리",
+      "text": "축제의 감동을 고화질 영상으로 전하는 찾아가는 공연예술 배달 서비스. 2020년부터 쌓아온 공연 영상을 언제든 다시 볼 수 있습니다.",
+      "buttonLabel": "영상 아카이브",
+      "buttonUrl": "/homedelivery",
+      "images": []
+    },
+    {
+      "type": "archive",
+      "heading": "지난 여름들",
+      "linkLabel": "2002년부터 모두 보기",
+      "count": 6
+    }
+  ]
+}

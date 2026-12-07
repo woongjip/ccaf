@@ -1,3 +1,15 @@
+---
+buttons:
+  - { label: 프로그램 보기, url: /program }
+  - { label: 프로그램북, url: "{programBook}" }
+  - { label: ENG Program Book, url: "{programBookEn}" }
+  - { label: 오시는 길, url: /contact }
+  - { label: 예매 안내, url: /ticket }
+headingLines: false
+showArtists: true
+showSponsor: true
+---
+
 ## 환희는 어디에서 시작되는가?
 
 고통을 넘어 몸과 마음이 가벼워지는 순간, 러너스 하이.

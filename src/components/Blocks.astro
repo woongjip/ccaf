@@ -1,0 +1,31 @@
+---
+/*
+  관리자 화면에서 고른 블록 목록을 차례로 그린다 (홈 화면, 일반 페이지 공통).
+  각 블록: type(종류), hidden(숨기기), background(바탕), spacing(위아래 여백) + 종류별 내용.
+*/
+import '../styles/blocks.css';
+import Hero from './blocks/Hero.astro';
+import Manifesto from './blocks/Manifesto.astro';
+import Behind from './blocks/Behind.astro';
+import Program from './blocks/Program.astro';
+import NewsJoin from './blocks/NewsJoin.astro';
+import HomeDelivery from './blocks/HomeDelivery.astro';
+import Archive from './blocks/Archive.astro';
+import Generic from './blocks/Generic.astro';
+
+const { blocks = [] } = Astro.props;
+const list = (Array.isArray(blocks) ? blocks : []).filter((b: any) => b && typeof b === 'object' && b.type && b.hidden !== true);
+const SPECIAL: Record<string, any> = { hero: Hero, manifesto: Manifesto, behind: Behind, program: Program, news_join: NewsJoin, homedelivery: HomeDelivery, archive: Archive };
+const GENERIC = ['text', 'image_text', 'image', 'gallery', 'video', 'cards', 'buttons', 'facts', 'spacer'];
+---
+{list.map((b: any) => {
+  const bg = ['soft', 'white', 'navy', 'deep', 'blue'].includes(b.background) ? `bg-${b.background}` : '';
+  const pad = ['s', 'l', '0'].includes(b.spacing) ? `pad-${b.spacing}` : '';
+  const id = b.anchor ? String(b.anchor).replace(/[^\w-]/g, '') : undefined;
+  const Special = SPECIAL[b.type];
+  if (Special) return bg || id ? <div class={bg} id={id}><Special b={b} /></div> : <Special b={b} />;
+  if (GENERIC.includes(b.type)) return b.type === 'spacer'
+    ? <div class={bg} id={id}><Generic b={b} /></div>
+    : <section class={`blk blk-${b.type} ${bg} ${pad}`} id={id}><Generic b={b} /></section>;
+  return null;
+})}

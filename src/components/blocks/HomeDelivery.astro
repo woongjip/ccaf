@@ -1,0 +1,18 @@
+---
+// 어두운 바탕 소개 + 사진 (홈딜리버리)
+import { site } from '../../lib/util';
+import { s, arr, img } from './util';
+const { b = {} } = Astro.props;
+const photos = arr(b.images, site.homeGallery.slice(0, 4)).map(img).filter(Boolean).slice(0, 3);
+---
+<section class="hd">
+  <div class="wrap hd-grid">
+    <div>
+      {s(b.eyebrow) && <p class="eyebrow">{s(b.eyebrow)}</p>}
+      {s(b.heading) && <h2>{s(b.heading)}</h2>}
+      {s(b.text) && <p class="lead">{s(b.text)}</p>}
+      {s(b.buttonLabel) && <div class="btns"><a class="btn light" href={s(b.buttonUrl, '/homedelivery')}>{s(b.buttonLabel)}</a></div>}
+    </div>
+    <div class="hd-photos">{photos.map((g) => <img src={g} alt="" loading="lazy" decoding="async" />)}</div>
+  </div>
+</section>

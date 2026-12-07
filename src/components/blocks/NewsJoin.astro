@@ -1,0 +1,34 @@
+---
+// 왼쪽 최근 공지, 오른쪽 링크 목록 (함께하기)
+import { getCollection } from 'astro:content';
+import { fmtDate } from '../../lib/util';
+import { s, n, arr } from './util';
+const { b = {} } = Astro.props;
+const notices = (await getCollection('notices')).sort((a, b) => +b.data.date - +a.data.date).slice(0, n(b.count, 5));
+const items = arr<any>(b.items).filter((i) => i && i.title);
+const now = new Date();
+---
+<section class="section">
+  <div class={`wrap ${items.length ? 'two-col' : ''}`}>
+    <div>
+      <div class="section-head"><h2>{s(b.newsHeading, '소식')}</h2><a class="more" href="/notice">공지사항</a></div>
+      <ul class="list">
+        {notices.map((x) => {
+          const open = x.data.deadline && x.data.deadline >= now;
+          return (
+            <li><a href={`/notice/${x.id}`}>
+              <span class="t">{x.data.deadline && <span class={`badge ${open ? '' : 'closed'}`}>{open ? '모집중' : '마감'}</span>}{x.data.title}</span>
+              <span class="d">{fmtDate(x.data.date)}</span>
+            </a></li>
+          );
+        })}
+      </ul>
+    </div>
+    {items.length > 0 && (
+      <div>
+        <div class="section-head"><h2>{s(b.joinHeading, '함께하기')}</h2></div>
+        <ul class="join">{items.map((i) => <li><a href={s(i.url, '#')}><b>{i.title}</b><span>{s(i.desc)}</span></a></li>)}</ul>
+      </div>
+    )}
+  </div>
+</section>

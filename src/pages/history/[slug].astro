@@ -40,7 +40,7 @@ const progLines = lines(d.program).map((l) => l.trim()).filter(Boolean).map((l) 
     {hasBody && <a href="#overview">축제 개요</a>}
     {d.program && <a href="#program">축제 프로그램</a>}
     {d.credits && <a href="#credits">만든 사람들</a>}
-    {d.gallery.length > 0 && <a href="#photos">공연 사진 {d.gallery.length}</a>}
+    {d.gallery.length > 0 && <a href="#photos">공연 사진</a>}
   </nav>
 
   {hasBody && <section id="overview" class="section"><div class="wrap two"><h2>축제 개요</h2><div class="prose"><Content /></div></div></section>}

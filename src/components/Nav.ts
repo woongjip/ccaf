@@ -1,42 +1,20 @@
-export const NAV_KO = [
-  { label: '축제', items: [
-    { label: '축제 소개', href: '/about' },
-    { label: '지난 축제', href: '/history' },
-    { label: '살핌 캠페인', href: '/campaign' },
-    { label: '시그니처 향기', href: '/signature' },
-  ]},
-  { label: '프로그램', items: [
-    { label: '올해 축제', href: '/festival' },
-    { label: '공연', href: '/program' },
-    { label: '일정', href: '/schedule' },
-    { label: '홈딜리버리', href: '/homedelivery' },
-  ]},
-  { label: '방문', items: [
-    { label: '예매 안내', href: '/ticket' },
-    { label: '아트버스', href: '/artbus' },
-    { label: '오시는 길', href: '/contact' },
-  ]},
-  { label: '참여', items: [
-    { label: '작품 공모', href: '/application' },
-    { label: '자원활동가', href: '/volunteers' },
-    { label: '무대기술워크숍', href: '/workshop' },
-    { label: '한그릇관객단', href: '/onebowl' },
-    { label: '스태프 지원', href: '/recruit' },
-    { label: '후원하기', href: '/donation' },
-  ]},
-  { label: '소식', items: [
-    { label: '공지사항', href: '/notice' },
-    { label: '자주 묻는 질문', href: '/faq' },
-  ]},
-];
+/*
+  메뉴는 관리자 화면 '🧭 메뉴'(src/data/menu.json)에서 편집한다.
+  항목 이름의 {year}는 사이트 설정의 올해 축제 연도로 바뀐다.
+*/
+import raw from '../data/menu.json';
+import { site } from '../lib/site';
 
-export const NAV_EN = [
-  { label: 'About', href: '/en' },
-  { label: 'Programme', href: '/en/programme' },
-  { label: 'Home Delivery', href: '/en/home-delivery' },
-  { label: 'Open Call', href: '/en/open-call' },
-  { label: 'Get Involved', href: '/en/get-involved' },
-  { label: 'Visit', href: '/en/visit' },
-  { label: 'FAQ', href: '/en/faq' },
-  { label: 'Archive', href: '/history' },
-];
+type Item = { label: string; href: string };
+type Group = { label: string; href?: string; items: Item[] };
+
+const fill = (s: unknown) => String(s ?? '').replaceAll('{year}', String(site.current.year)).replaceAll('{next}', String(site.next.year));
+const item = (i: any): Item | null => (i && i.label && i.href ? { label: fill(i.label), href: String(i.href) } : null);
+
+const r: any = raw ?? {};
+export const NAV_KO: Group[] = (Array.isArray(r.ko) ? r.ko : [])
+  .filter((g: any) => g && g.label && !g.hidden)
+  .map((g: any) => ({ label: fill(g.label), href: g.href || undefined, items: (Array.isArray(g.items) ? g.items : []).filter((i: any) => !i?.hidden).map(item).filter(Boolean) as Item[] }))
+  .filter((g: Group) => g.items.length > 0 || g.href);
+
+export const NAV_EN: Item[] = (Array.isArray(r.en) ? r.en : []).filter((i: any) => !i?.hidden).map(item).filter(Boolean) as Item[];

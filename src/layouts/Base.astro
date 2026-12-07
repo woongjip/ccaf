@@ -3,6 +3,7 @@ import '../styles/global.css';
 import { NAV_KO, NAV_EN } from '../components/Nav';
 import { site } from '../lib/site';
 import Logo from '../components/Logo.astro';
+import { theme, themeCss } from '../lib/theme';
 
 interface Props {
   title?: string;
@@ -36,7 +37,7 @@ const isActive = (href: string) => path === href || (href !== '/' && path.starts
   <meta property="og:description" content={desc} />
   <meta property="og:image" content={ogImage} />
   <meta property="og:url" content={canonical} />
-  <meta name="theme-color" content="#0b2238" />
+  <meta name="theme-color" content={theme.ink} />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="naver-site-verification" content="075bd3637dd609247828607634b7d9895bbdbc9f" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
@@ -49,19 +50,22 @@ const isActive = (href: string) => path === href || (href !== '/' && path.starts
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Noto+Serif+KR:wght@400;600&display=swap" />
+  <style is:inline set:html={themeCss}></style>
   {jsonld && <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />}
 </head>
-<body>
+<body class={theme.headerStyle === 'dark' ? 'hdr-dark' : undefined}>
   <a class="skip" href="#main">{lang === 'en' ? 'Skip to content' : '본문 바로가기'}</a>
   <header class="site-header">
     <div class="bar">
       <a class="brand" href={lang === 'en' ? '/en' : '/'} aria-label={siteName}>
-        <Logo class="brand-logo" />
+        <Logo class="brand-logo" variant={theme.headerStyle === 'dark' ? 'w' : 'color'} />
       </a>
       <nav class="gnb" aria-label="주 메뉴">
         {lang === 'ko' ? (
           <ul>
-            {NAV_KO.map((g) => (
+            {NAV_KO.map((g) => g.items.length === 0 ? (
+              <li class="gnb-item"><a class="gnb-top" href={g.href} aria-current={isActive(g.href!) ? 'page' : undefined}>{g.label}</a></li>
+            ) : (
               <li class="gnb-item">
                 <button class="gnb-top" aria-expanded="false">{g.label}</button>
                 <ul class="gnb-sub">
@@ -135,6 +139,27 @@ const isActive = (href: string) => path === href || (href !== '/' && path.starts
     });
     document.addEventListener('click', (e) => {
       if (!(e.target as Element).closest('.gnb-item')) document.querySelectorAll('.gnb-item.show').forEach((x) => x.classList.remove('show'));
+    });
+    // 옆으로 넘기는 사진 줄: PC에서 마우스로 끌기 + 좌우 화살표
+    document.querySelectorAll<HTMLElement>('.gallery, .oh-wall').forEach((el) => {
+      if (el.scrollWidth <= el.clientWidth + 4) return;
+      const wrap = document.createElement('div');
+      wrap.className = 'slider';
+      el.parentNode!.insertBefore(wrap, el); wrap.appendChild(el);
+      const mk = (dir: number, label: string) => {
+        const b = document.createElement('button'); b.type = 'button'; b.className = `slider-btn ${dir < 0 ? 'prev' : 'next'}`; b.setAttribute('aria-label', label); b.textContent = dir < 0 ? '←' : '→';
+        b.addEventListener('click', () => el.scrollBy({ left: dir * el.clientWidth * 0.8, behavior: 'smooth' }));
+        wrap.appendChild(b); return b;
+      };
+      const prev = mk(-1, '이전 사진'), next = mk(1, '다음 사진');
+      const upd = () => { prev.disabled = el.scrollLeft <= 2; next.disabled = el.scrollLeft + el.clientWidth >= el.scrollWidth - 2; };
+      el.addEventListener('scroll', upd, { passive: true }); upd();
+      let down = false, sx = 0, sl = 0, moved = false;
+      el.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') return; down = true; moved = false; sx = e.clientX; sl = el.scrollLeft; el.classList.add('dragging'); });
+      window.addEventListener('pointermove', (e) => { if (!down) return; const dx = e.clientX - sx; if (Math.abs(dx) > 4) moved = true; el.scrollLeft = sl - dx; });
+      window.addEventListener('pointerup', () => { if (!down) return; down = false; el.classList.remove('dragging'); });
+      el.addEventListener('click', (e) => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+      el.addEventListener('dragstart', (e) => e.preventDefault());
     });
     // 이미지 이전 전 미리보기용: 로컬 /images 가 없으면 기존 QUV CDN 원본을 보여줌
     document.querySelectorAll<HTMLImageElement>('img[src^="/images/"]').forEach((img) => {

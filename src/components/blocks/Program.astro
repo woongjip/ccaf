@@ -1,0 +1,20 @@
+---
+// 올해 공연 카드
+import PerfCard from '../PerfCard.astro';
+import { getCollection } from 'astro:content';
+import { site } from '../../lib/util';
+import { s, n } from './util';
+const { b = {} } = Astro.props;
+const cur = site.current;
+const perfs = (await getCollection('performances')).filter((p) => p.data.year === cur.year).sort((a, b) => a.data.order - b.data.order);
+const show = perfs.length > 0 && (site.mode !== 'offseason' || b.showOffseason === true);
+const heading = s(b.heading, '{year} 프로그램').replaceAll('{year}', String(cur.year));
+---
+{show && (
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head"><h2>{heading}</h2><a class="more" href="/program">전체 {perfs.length}편</a></div>
+      <div class={`grid ${b.featureFirst === false ? '' : 'grid-feature'}`}>{perfs.slice(0, n(b.count, 7)).map((p) => <PerfCard p={p} />)}</div>
+    </div>
+  </section>
+)}

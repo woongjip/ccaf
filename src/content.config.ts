@@ -90,6 +90,7 @@ const pages = defineCollection({
     gallery: list(str()),
     buttons: list(z.object({ label: str(), url: str() })),
     notice: opt,
+    sections: z.any().transform((v): any[] => (Array.isArray(v) ? v.filter((x) => x && typeof x === 'object') : [])),
   }),
 });
 

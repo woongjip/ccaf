@@ -1,0 +1,22 @@
+---
+// 글 + 설명 붙은 사진 3장 (무대 뒤, 객석 앞)
+import { site } from '../../lib/util';
+import { s, arr, br } from './util';
+const { b = {} } = Astro.props;
+const photos = arr<any>(b.photos, site.behindGallery).filter((p) => p && p.image).slice(0, 3);
+---
+{photos.length > 0 && (
+  <section class="behind">
+    <div class="wrap bh-grid">
+      <div class="bh-text">
+        {s(b.eyebrow) && <p class="eyebrow">{s(b.eyebrow)}</p>}
+        {s(b.heading) && <h2>{br(s(b.heading)).map((l, i) => <>{i > 0 && <br />}{l}</>)}</h2>}
+        {s(b.text) && <p>{s(b.text)}</p>}
+        {s(b.linkLabel) && <a class="more" href={s(b.linkUrl, '/volunteers')}>{s(b.linkLabel)}</a>}
+      </div>
+      {photos.map((p: any, i: number) => (
+        <figure class={`bh-ph bh-ph${i + 1}`}><img src={p.image} alt={s(p.caption)} loading="lazy" decoding="async" />{s(p.caption) && <figcaption>{s(p.caption)}</figcaption>}</figure>
+      ))}
+    </div>
+  </section>
+)}

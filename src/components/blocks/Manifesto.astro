@@ -1,0 +1,25 @@
+---
+// 축제 소개 문장 + 크기가 다른 사진 4장
+import { getCollection } from 'astro:content';
+import { site } from '../../lib/util';
+import { s, arr, img } from './util';
+const { b = {} } = Astro.props;
+const cur = site.current;
+const perfs = (await getCollection('performances')).filter((p) => p.data.year === cur.year);
+const venues = new Set(perfs.map((p) => p.data.venue)).size;
+const fill = (t: string) => t.replaceAll('{year}', String(cur.year)).replaceAll('{count}', String(perfs.length)).replaceAll('{venues}', String(venues));
+const photos = arr(b.images, site.homeGallery.slice(4, 8)).map(img).filter(Boolean).slice(0, 4);
+---
+<section class="manifesto">
+  <div class="wrap">
+    <div class="mf-head">
+      {s(b.eyebrow) && <p class="eyebrow">{s(b.eyebrow)}</p>}
+      {s(b.text) && <p class="mf-text">{fill(s(b.text))}</p>}
+      {s(b.sub) && <p class="mf-sub">{fill(s(b.sub))}</p>}
+      {s(b.linkLabel) && <a class="more" href={s(b.linkUrl, '/about')}>{s(b.linkLabel)}</a>}
+    </div>
+    {photos.length > 0 && <div class="mf-photos">
+      {photos.map((g, i) => <figure class={`mf-ph mf-ph${i + 1}`}><img src={g} alt="" loading="lazy" decoding="async" /></figure>)}
+    </div>}
+  </div>
+</section>

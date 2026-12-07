@@ -1,0 +1,50 @@
+---
+// 첫 화면. style: auto(사이트 설정의 시즌 모드를 따름) | photo | type | archive | poster
+import OffHero from '../OffHero.astro';
+import { site } from '../../lib/util';
+import { s } from './util';
+const { b = {} } = Astro.props;
+const mode = site.mode;
+const cur = site.current;
+const off = mode === 'offseason';
+let style = s(b.style, 'auto');
+if (style === 'auto') style = off ? s(site.offseasonHero, 'photo') : 'current';
+const offVariant = ['photo', 'type', 'archive'].includes(style) ? style : '';
+---
+{offVariant ? <OffHero variant={offVariant} photo={b.image} caption={b.caption} /> : (
+  <section class="hero">
+    <div class="hero-block">
+      {off ? (
+        <>
+          <p class="eyebrow">{site.next.year} 춘천공연예술제</p>
+          <p class="display hero-big">CCAF<br />{site.next.year}</p>
+          <div class="hero-foot">
+            <p class="hero-date">{site.next.dates}, 춘천</p>
+            <p class="hero-msg">{site.next.message}</p>
+            <div class="btns">
+              <a class="btn" href="/history">지난 축제</a>
+              <a class="btn ghost" href="/homedelivery">공연 다시보기</a>
+            </div>
+          </div>
+        </>
+      ) : (
+        <>
+          <p class="eyebrow">{cur.year} 춘천공연예술제</p>
+          <h1 class="hero-title">{cur.title}<span class="display">{cur.subtitle}</span></h1>
+          <div class="hero-foot">
+            <p class="display hero-dates">{cur.dates}</p>
+            <p class="hero-msg">{cur.venues}</p>
+            <div class="btns">
+              {mode === 'onsale' && <a class="btn accent" href={site.ticketUrl} target="_blank" rel="noopener">bookon에서 예매</a>}
+              <a class={`btn ${mode === 'onsale' ? 'ghost' : ''}`} href="/program">프로그램</a>
+            </div>
+          </div>
+        </>
+      )}
+    </div>
+    <figure class="hero-visual">
+      <img src={s(b.image) || cur.keyVisual} alt={`${cur.year} 춘천공연예술제 포스터`} />
+      {off && <figcaption><span class="num">{cur.year}</span> {cur.title} {cur.subtitle} <a href="/festival">돌아보기 →</a></figcaption>}
+    </figure>
+  </section>
+)}

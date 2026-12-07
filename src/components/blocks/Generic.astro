@@ -1,0 +1,90 @@
+---
+// 어느 페이지에나 쓰는 일반 블록: text, image_text, image, gallery, video, cards, buttons, facts, spacer
+import { s, n, arr, img, rich, ytId, ext } from './util';
+const { b = {} } = Astro.props;
+const t = s(b.type);
+const al = s(b.align) === 'center' ? 'al-center' : '';
+const w = { narrow: 'w-narrow', medium: 'w-medium', full: '' }[s(b.width, t === 'text' ? 'narrow' : 'full')] ?? '';
+const btns = arr<any>(b.buttons).filter((x) => x && x.label && x.url);
+const head = s(b.eyebrow) || s(b.heading);
+const btnList = btns.map((x: any, i: number) => {
+  const st = s(x.style, i === 0 ? 'solid' : 'ghost');
+  return { label: x.label, url: x.url, cls: `btn ${st === 'ghost' ? 'ghost' : st === 'accent' ? 'accent' : ''}`, out: ext(x.url) };
+});
+const cards = arr<any>(b.items).filter((c) => c && (c.title || c.image)).map((c) => ({ ...c, src: img(c.image), out: c.url ? ext(c.url) : false }));
+const facts = arr<any>(b.items).filter((f) => f && f.value);
+const cardMin = ({ 2: '420px', 3: '280px', 4: '220px' } as Record<number, string>)[n(b.columns, 3)] ?? '280px';
+---
+{t === 'spacer' ? (
+  s(b.line) === 'true' || b.line === true ? <div class="wrap"><hr class="rule" /></div> : <div class={`spacer-${s(b.size, 'm')}`}></div>
+) : (
+  <div class="wrap">
+    <div class={`${w} ${al}`}>
+      {head && t !== 'image_text' && (
+        <div class="blk-head">
+          {s(b.eyebrow) && <p class="eyebrow">{s(b.eyebrow)}</p>}
+          {s(b.heading) && <h2>{s(b.heading)}</h2>}
+        </div>
+      )}
+
+      {t === 'text' && (
+        <div class="blk-text">
+          {s(b.big) && <p class="blk-big">{s(b.big)}</p>}
+          {rich(b.body) && <div class="prose rt" set:html={rich(b.body)} />}
+        </div>
+      )}
+
+      {t === 'image_text' && (
+        <div class={`it-grid ${s(b.imageSide) === 'right' ? 'img-right' : ''}`}>
+          <figure>{img(b.image) && <img src={img(b.image)} alt={s(b.alt)} loading="lazy" />}{s(b.caption) && <figcaption>{s(b.caption)}</figcaption>}</figure>
+          <div>
+            {s(b.eyebrow) && <p class="eyebrow">{s(b.eyebrow)}</p>}
+            {s(b.heading) && <h2>{s(b.heading)}</h2>}
+            {rich(b.body) && <div class="prose rt" set:html={rich(b.body)} />}
+          </div>
+        </div>
+      )}
+
+      {t === 'image' && img(b.image) && (
+        <figure class="blk-image"><img src={img(b.image)} alt={s(b.alt)} loading="lazy" />{s(b.caption) && <figcaption>{s(b.caption)}</figcaption>}</figure>
+      )}
+
+      {t === 'gallery' && (
+        s(b.layout) === 'slide'
+          ? <div class="gallery">{arr(b.images).map(img).filter(Boolean).map((g) => <img src={g} alt="" loading="lazy" />)}</div>
+          : <div class="gal-grid" style={`--cols:${n(b.columns, 3)}`}>{arr(b.images).map(img).filter(Boolean).map((g) => <img src={g} alt="" loading="lazy" />)}</div>
+      )}
+
+      {t === 'video' && ytId(b.youtube) && (
+        <figure class="blk-image">
+          <div class="video-box"><iframe src={`https://www.youtube-nocookie.com/embed/${ytId(b.youtube)}`} title={s(b.caption, '영상')} loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+          {s(b.caption) && <figcaption>{s(b.caption)}</figcaption>}
+        </figure>
+      )}
+
+      {t === 'cards' && (
+        <div class="cards" style={`--card-min:${cardMin}`}>
+          {cards.map((c) => c.url ? (
+            <a class="card" href={c.url} target={c.out ? '_blank' : undefined} rel={c.out ? 'noopener' : undefined}>
+              {c.src && <img src={c.src} alt="" loading="lazy" />}{c.title && <h3>{c.title}</h3>}{c.text && <p class="muted">{c.text}</p>}
+            </a>
+          ) : (
+            <div class="card">{c.src && <img src={c.src} alt="" loading="lazy" />}{c.title && <h3>{c.title}</h3>}{c.text && <p class="muted">{c.text}</p>}</div>
+          ))}
+        </div>
+      )}
+
+      {t === 'buttons' && s(b.text) && <p class="lead">{s(b.text)}</p>}
+
+      {t === 'facts' && (
+        <div class="facts-row">{facts.map((f) => <div><b>{f.value}</b><span class="muted">{s(f.label)}</span></div>)}</div>
+      )}
+
+      {btnList.length > 0 && (
+        <div class="btns" style="margin-top:24px">
+          {btnList.map((x) => <a class={x.cls} href={x.url} target={x.out ? '_blank' : undefined} rel={x.out ? 'noopener' : undefined}>{x.label}</a>)}
+        </div>
+      )}
+    </div>
+  </div>
+)}

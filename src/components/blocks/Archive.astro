@@ -1,0 +1,21 @@
+---
+// 지난 축제 포스터 줄
+import { getCollection } from 'astro:content';
+import { s, n } from './util';
+const { b = {} } = Astro.props;
+const festivals = (await getCollection('festivals')).sort((a, b) => b.data.sort - a.data.sort).slice(0, n(b.count, 6));
+---
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><h2>{s(b.heading, '지난 여름들')}</h2><a class="more" href="/history">{s(b.linkLabel, '2002년부터 모두 보기')}</a></div>
+    <div class="poster-strip">
+      {festivals.map((f) => (
+        <a href={`/history/${f.id}`} class="poster">
+          <div class="poster-img">{f.data.poster && <img src={f.data.poster} alt={f.data.title} loading="lazy" />}</div>
+          <span class="num">{f.data.year}</span>
+          {f.id !== String(f.data.year) && <small class="poster-sub">{f.data.title.replace(/^\d{4}\s*/, '')}</small>}
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
