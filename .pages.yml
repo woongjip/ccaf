@@ -622,6 +622,7 @@ content:
       - { name: link, label: "관련 링크 (선택)", type: string }
       - { name: programBook, label: "프로그램북 링크 (국문)", type: string }
       - { name: programBookEn, label: "프로그램북 링크 (영문)", type: string }
+      - { name: programBookLabel, label: "프로그램북 버튼 이름 (비우면 '프로그램북', 예: 리플렛·초대장·전단·엽서)", type: string }
       - { name: posterLarge, label: "상세 페이지용 큰 포스터", type: image }
       - { name: tagline, label: "주제 문구", type: string }
       - { name: venue, label: "장소", type: string }

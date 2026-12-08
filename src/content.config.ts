@@ -69,6 +69,7 @@ const festivals = defineCollection({
     link: opt,
     programBook: opt,
     programBookEn: opt,
+    programBookLabel: opt,
     posterLarge: opt,
     source: opt,
     tagline: opt,

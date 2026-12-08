@@ -27,7 +27,7 @@ const progLines = lines(d.program).map((l) => l.trim()).filter(Boolean).map((l) 
           {d.venue && <div><dt>장소</dt><dd>{d.venue}</dd></div>}
         </dl>
         <div class="btns">
-          {d.programBook && <a class="btn" href={d.programBook} target="_blank" rel="noopener">프로그램북</a>}
+          {d.programBook && <a class="btn" href={d.programBook} target="_blank" rel="noopener">{d.programBookLabel || '프로그램북'}</a>}
           {d.programBookEn && <a class="btn ghost" href={d.programBookEn} target="_blank" rel="noopener">ENG Program Book</a>}
           {d.extraLinks.map((l) => <a class="btn ghost" href={l.url} target="_blank" rel="noopener">{l.label}</a>)}
         </div>

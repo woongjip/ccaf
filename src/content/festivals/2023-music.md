@@ -6,6 +6,7 @@ period: "2023. 8. 3.(목) – 8. 5.(토)"
 poster: "/images/64916ea87f417_800.jpg"
 posterLarge: "/images/archive-64916ea87f417.jpg"
 programBook: "https://ccaf-archive.z-bba.workers.dev/2023-music-leaflet/"
+programBookLabel: "리플렛"
 tagline: "십시일반, 함께할 때 빛나는 우리의 여름밤!"
 venue: "축제극장몸짓, 죽림동성당, 담작은도서관"
 program: |-

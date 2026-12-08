@@ -16,7 +16,7 @@ const fests = (await getCollection('festivals')).sort((a, b) => b.data.sort - a.
             <p class="y display">{f.data.year}</p>
             <p class="n"><a href={`/history/${f.id}`}>{f.data.title}</a></p>
             {f.data.period && <p class="p">{f.data.period}</p>}
-            {f.data.programBook && <p class="pb"><a href={f.data.programBook} target="_blank" rel="noopener">프로그램북</a>{f.data.programBookEn && <> · <a href={f.data.programBookEn} target="_blank" rel="noopener">ENG</a></>}</p>}
+            {f.data.programBook && <p class="pb"><a href={f.data.programBook} target="_blank" rel="noopener">{f.data.programBookLabel || '프로그램북'}</a>{f.data.programBookEn && <> · <a href={f.data.programBookEn} target="_blank" rel="noopener">ENG</a></>}</p>}
           </li>
         ))}
       </ol>
