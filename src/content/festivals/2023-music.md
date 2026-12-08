@@ -10,7 +10,7 @@ tagline: "십시일반, 함께할 때 빛나는 우리의 여름밤!"
 venue: "축제극장몸짓, 죽림동성당, 담작은도서관"
 extraLinks:
   - label: "리플렛 보기"
-    url: "https://mpd.zip/GBzzXl5wq"
+    url: "https://ccaf-archive.z-bba.workers.dev/2023-music-leaflet/"
 program: |-
 
   [축제극장몸짓]
