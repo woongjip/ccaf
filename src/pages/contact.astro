@@ -1,7 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
-import venues from '../data/venues.json';
+import venueData from '../data/venues.json';
+const venues = (venueData as any).list ?? [];
 import { site } from '../lib/util';
 ---
 <Base title="오시는 길">

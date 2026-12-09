@@ -2,7 +2,8 @@
 import Base from '../../layouts/Base.astro';
 import { getCollection, render } from 'astro:content';
 import { site, GENRES, fmtSession } from '../../lib/util';
-import venues from '../../data/venues.json';
+import venueData from '../../data/venues.json';
+const venues = (venueData as any).list ?? [];
 
 export async function getStaticPaths() {
   const perfs = await getCollection('performances');

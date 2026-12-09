@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import { getCollection } from 'astro:content';
 import { site, GENRES, parseSession } from '../lib/util';
+import venueData from '../data/venues.json';
 
 const year = site.current.year;
 const perfs = (await getCollection('performances')).filter((p) => p.data.year === year);
@@ -10,9 +11,11 @@ const rows = perfs.flatMap((p) => p.data.sessions.map((s) => ({ s, p })));
 rows.sort((a, b) => a.s.localeCompare(b.s) || a.p.data.order - b.p.data.order);
 const days = new Map<string, typeof rows>();
 for (const r of rows) { const d = r.s.split('T')[0]; if (!days.has(d)) days.set(d, []); days.get(d)!.push(r); }
-const VENUE_COLORS = ['var(--c-navy)', 'var(--c-blue)', '#8fb3cf', '#b9a98c'];
+// 공연장 색은 관리자 '📍 공연장·일정표 색'에서 고침. 비어 있으면 아래 기본색을 차례로 씀
+const VENUE_COLORS = ['#0b2238', '#ff6b4a', '#0068b7', '#c9962b', '#0b3d5c', '#7a8a99'];
+const setColor = new Map(((venueData as any).list ?? []).filter((v: any) => v?.name && /^#[0-9a-f]{3,8}$/i.test(String(v.color ?? '').trim())).map((v: any) => [v.name, String(v.color).trim()]));
 const venueOrder = [...new Set(perfs.map((p) => p.data.venue))];
-const vcolor = (v: string) => VENUE_COLORS[venueOrder.indexOf(v) % VENUE_COLORS.length];
+const vcolor = (v: string) => setColor.get(v) ?? VENUE_COLORS[venueOrder.indexOf(v) % VENUE_COLORS.length];
 const dayList = [...days].map(([d, list]) => {
   const slots = new Map<string, typeof rows>();
   for (const r of list) { const k = r.s + '|' + r.p.data.venue; if (!slots.has(k)) slots.set(k, []); slots.get(k)!.push(r); }
@@ -54,7 +57,7 @@ const dayList = [...days].map(([d, list]) => {
   .day-h { margin: 0; font-size: 22px; }
   .day-h .display { font-size: 72px; display: block; font-style: italic; }
   .slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
-  .slot { border-top: 3px solid var(--vc); padding: 16px 0 8px; }
+  .slot { border-top: 6px solid var(--vc); padding: 16px 0 8px; }
   .slot li a { text-decoration: none; }
   .slot li a:hover { text-decoration: underline; text-underline-offset: 3px; }
   .daytabs { position: sticky; top: var(--header); z-index: 5; background: var(--paper); border-bottom: 1px solid var(--hair); }
@@ -63,7 +66,7 @@ const dayList = [...days].map(([d, list]) => {
   .daytabs a b { font-size: 26px; margin-right: 2px; font-weight: 400; }
   .daytabs a:hover b { color: var(--hl); }
   .legend { margin-left: auto; display: flex; gap: 14px; flex-wrap: wrap; font-size: 14px; font-weight: 600; color: var(--muted); }
-  .legend i { display: inline-block; width: 12px; height: 12px; margin-right: 6px; vertical-align: -1px; }
+  .legend i { display: inline-block; width: 14px; height: 14px; margin-right: 6px; vertical-align: -1px; }
   .day { scroll-margin-top: calc(var(--header) + 70px); }
   .slot-time { font-size: 40px; margin: 0; }
   .slot-venue { margin: 6px 0 10px; font-weight: 700; }

@@ -569,6 +569,26 @@ content:
           - { name: file, label: "파일", type: file }
       - { name: body, label: "본문", type: rich-text }
 
+  - name: venues
+    label: 📍 공연장·일정표 색
+    type: file
+    path: src/data/venues.json
+    format: json
+    fields:
+      - name: list
+        label: 공연장 (오시는 길·공연 상세·일정표에 쓰임)
+        type: object
+        list: { collapsible: { collapsed: true, summary: "{fields.name}" } }
+        description: "일정표의 날짜·시간·장소는 '🎭 공연'에서 작품마다 '공연장'과 '공연 일시'를 고치면 자동으로 바뀝니다. 여기서는 공연장 정보와 일정표 색을 고칩니다."
+        fields:
+          - { name: name, label: "공연장 이름 (공연의 '공연장'과 똑같이)", type: string }
+          - { name: color, label: "일정표 색 (예 #FF6B4A, 비우면 기본색)", type: string }
+          - { name: en, label: "영문 이름", type: string }
+          - { name: genre, label: "주 장르", type: string }
+          - { name: address, label: "주소", type: string }
+          - { name: phone, label: "전화", type: string }
+          - { name: bus, label: "버스", type: text }
+
   - name: performances
     label: 🎭 공연 (프로그램)
     type: collection
@@ -593,7 +613,7 @@ content:
             - { value: kids, label: "어린이" }
             - { value: etc, label: "기타" }
       - { name: venue, label: "공연장", type: string }
-      - { name: sessions, label: "공연 일시 (예 2027-08-10T19:30)", type: string, list: true }
+      - { name: sessions, label: "공연 일시 (예 2027-08-10T19:30, 일정표에 자동 반영)", type: string, list: true }
       - { name: image, label: "대표 이미지 (카드용, 가로 900px 정도)", type: image }
       - { name: cover, label: "상세 페이지 큰 사진 (가로 1800px 정도, 비우면 대표 이미지)", type: image }
       - { name: credit, label: "사진가 이름", type: string }
