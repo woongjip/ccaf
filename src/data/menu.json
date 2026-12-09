@@ -2,97 +2,120 @@
   "ko": [
     {
       "label": "축제",
+      "hidden": false,
       "items": [
         {
           "label": "축제 소개",
-          "href": "/about"
+          "href": "/about",
+          "hidden": false
         },
         {
           "label": "지난 축제",
-          "href": "/history"
+          "href": "/history",
+          "hidden": false
         },
         {
           "label": "살핌 캠페인",
-          "href": "/campaign"
+          "href": "/campaign",
+          "hidden": false
         },
         {
           "label": "시그니처 향기",
-          "href": "/signature"
+          "href": "/signature",
+          "hidden": false
         }
       ]
     },
     {
       "label": "프로그램",
+      "hidden": false,
       "items": [
         {
           "label": "{year} 춘천공연예술제",
-          "href": "/festival"
+          "href": "/festival",
+          "hidden": false
         },
         {
           "label": "공연",
-          "href": "/program"
+          "href": "/program",
+          "hidden": false
         },
         {
           "label": "일정",
-          "href": "/schedule"
+          "href": "/schedule",
+          "hidden": false
         },
         {
           "label": "예매 안내",
-          "href": "/ticket"
+          "href": "/ticket",
+          "hidden": true
         },
         {
           "label": "아트버스",
-          "href": "/artbus"
+          "href": "/artbus",
+          "hidden": false
         },
         {
           "label": "홈딜리버리",
-          "href": "/homedelivery"
+          "href": "/homedelivery",
+          "hidden": false
         }
       ]
     },
     {
       "label": "참여",
+      "hidden": false,
       "items": [
         {
           "label": "작품 공모",
-          "href": "/application"
+          "href": "/application",
+          "hidden": false
         },
         {
           "label": "자원활동가",
-          "href": "/volunteers"
+          "href": "/volunteers",
+          "hidden": false
         },
         {
           "label": "무대기술워크숍",
-          "href": "/workshop"
+          "href": "/workshop",
+          "hidden": false
         },
         {
           "label": "한그릇관객단",
-          "href": "/onebowl"
+          "href": "/onebowl",
+          "hidden": false
         },
         {
           "label": "스태프 지원",
-          "href": "/recruit"
+          "href": "/recruit",
+          "hidden": false
         },
         {
           "label": "후원하기",
-          "href": "/donation"
+          "href": "/donation",
+          "hidden": false
         }
       ]
     },
     {
       "label": "소식",
+      "hidden": false,
       "items": [
         {
           "label": "공지사항",
-          "href": "/notice"
+          "href": "/notice",
+          "hidden": false
         },
         {
           "label": "자주 묻는 질문",
-          "href": "/faq"
+          "href": "/faq",
+          "hidden": false
         },
         {
           "label": "오시는 길",
-          "href": "/contact"
+          "href": "/contact",
+          "hidden": false
         }
       ]
     }
@@ -100,35 +123,43 @@
   "en": [
     {
       "label": "About",
-      "href": "/en"
+      "href": "/en",
+      "hidden": false
     },
     {
       "label": "Programme",
-      "href": "/en/programme"
+      "href": "/en/programme",
+      "hidden": false
     },
     {
       "label": "Home Delivery",
-      "href": "/en/home-delivery"
+      "href": "/en/home-delivery",
+      "hidden": false
     },
     {
       "label": "Open Call",
-      "href": "/en/open-call"
+      "href": "/en/open-call",
+      "hidden": false
     },
     {
       "label": "Get Involved",
-      "href": "/en/get-involved"
+      "href": "/en/get-involved",
+      "hidden": false
     },
     {
       "label": "Visit",
-      "href": "/en/visit"
+      "href": "/en/visit",
+      "hidden": false
     },
     {
       "label": "FAQ",
-      "href": "/en/faq"
+      "href": "/en/faq",
+      "hidden": false
     },
     {
       "label": "Archive",
-      "href": "/history"
+      "href": "/history",
+      "hidden": false
     }
   ]
 }
